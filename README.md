@@ -1,0 +1,32 @@
+# Skills
+
+English · [繁體中文](./README.zh.md)
+
+A collection of agent skills (slash commands and behaviors) for Claude Code and other Agent-Skills-standard harnesses.
+
+## Structure
+
+Skills live under `skills/<bucket>/<skill-name>/SKILL.md`. Buckets:
+
+- `engineering/` — daily code work
+- `productivity/` — daily non-code workflow tools
+- `misc/` — kept around but rarely used, not promoted
+- `personal/` — tied to one's own setup, not promoted
+- `in-progress/` — drafts not yet ready to ship
+- `deprecated/` — no longer used
+
+`engineering/` and `productivity/` are the **promoted** buckets — every skill in them is registered in this README and in `.claude-plugin/plugin.json`. See `CLAUDE.md` for the full set of conventions.
+
+## Local dev
+
+```bash
+scripts/link-skills.sh
+```
+
+Symlinks every skill in `skills/` into `~/.claude/skills` and `~/.agents/skills` for local testing. Re-run after adding, removing, or renaming a skill.
+
+## Reference
+
+Skills split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them; their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+
+No skills are registered yet — see each bucket's own `README.md` under `skills/`.
