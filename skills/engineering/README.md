@@ -6,7 +6,7 @@ Skills for daily code work.
 
 Reachable only when you type them (`disable-model-invocation: true`).
 
-_None yet._
+- **[git-fork-remotes](./git-fork-remotes/SKILL.md)** — Configure fork/upstream remotes and branch tracking.
 
 ## Model-invoked
 

@@ -1,4 +1,7 @@
 {
   "name": "skills",
-  "skills": []
+  "skills": [
+    "./skills/engineering/git-fork-remotes",
+    "./skills/productivity/translating-skill-docs"
+  ]
 }

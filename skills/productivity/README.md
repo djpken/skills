@@ -6,7 +6,7 @@ General workflow tools, not code-specific.
 
 Reachable only when you type them (`disable-model-invocation: true`).
 
-_None yet._
+- **[translating-skill-docs](./translating-skill-docs/SKILL.md)** — Add translated `SKILL.<locale>.md` siblings without changing runtime behavior.
 
 ## Model-invoked
 
