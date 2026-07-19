@@ -29,4 +29,11 @@ Symlinks every skill in `skills/` into `~/.claude/skills` and `~/.agents/skills`
 
 Skills split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them; their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
 
-No skills are registered yet — see each bucket's own `README.md` under `skills/`.
+## User-invoked skills
+
+- [`/git-fork-remotes`](./skills/engineering/git-fork-remotes/SKILL.md) — Configure fork/upstream remotes and branch tracking.
+- [`/translating-skill-docs`](./skills/productivity/translating-skill-docs/SKILL.md) — Add translated `SKILL.<locale>.md` siblings without changing runtime behavior.
+
+## Model-invoked skills
+
+_None yet._
