@@ -1,5 +1,5 @@
 # In Progress
 
-Skills that are still being developed. Excluded from the plugin and the top-level README until they graduate to a stable bucket.
+還在開發中的 skills。在升級到穩定 bucket 之前,不列入 plugin 和頂層 README。
 
-_None yet._
+_目前尚無。_

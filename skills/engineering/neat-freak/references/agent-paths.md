@@ -1,72 +1,72 @@
-# Claude / Codex 路径、加载和体量速查
+# Claude / Codex 路徑、載入與規模速查
 
-平台机制会变。先探测当前环境和本机规则；涉及写入或尺寸上限时，优先核对当前官方文档或本机工具输出，不把这张表当永远不变的事实。
+平台機制會改變。先探測目前的環境與本機規則;涉及寫入或大小上限時,優先核對目前的官方文件或本機工具輸出,不要把這張表當成永遠不變的事實。
 
-## 通用原则
+## 通用原則
 
-- 区分三类文件：人工维护的规则、Agent 自动记忆、机器生成的历史/索引。它们不能共用同一套写入规则。
-- `MEMORY.md` 只是文件名，不代表跨平台语义相同。尺寸阈值必须绑定平台和文件类型。
-- 规则真身可能是 CLAUDE.md、AGENTS.md、override、导入或软链；以当前工作空间声明和实际加载链为准。
-- 发现多个平台目录不等于每个平台都在使用。只审当前运行平台和用户明确纳入的安装面。
+- 區分三類檔案:人工維護的規則、Agent 自動記憶、機器產生的歷史/索引。它們不能套用同一套寫入規則。
+- `MEMORY.md` 只是檔名,不代表跨平台的語意相同。大小門檻必須綁定平台與檔案類型。
+- 規則的真身可能是 CLAUDE.md、AGENTS.md、override、匯入或符號連結;以目前工作區的宣告與實際載入鏈為準。
+- 發現多個平台目錄不代表每個平台都在使用中。只稽核目前運行的平台,以及使用者明確納入的安裝面。
 
 ## Claude Code
 
-| 用途 | 常见路径 / 规则 |
+| 用途 | 常見路徑 / 規則 |
 |---|---|
-| 用户指令 | `~/.claude/CLAUDE.md` |
-| 项目指令 | `./CLAUDE.md`、`./.claude/CLAUDE.md`、`CLAUDE.local.md` |
-| 路径规则 | `.claude/rules/**/*.md` |
-| 自动记忆 | `~/.claude/projects/<project>/memory/` |
-| 自动记忆索引 | 上述目录的 `MEMORY.md` |
-| Skills | `~/.claude/skills/<name>/SKILL.md` 或项目 `.claude/skills/` |
+| 使用者指令 | `~/.claude/CLAUDE.md` |
+| 專案指令 | `./CLAUDE.md`、`./.claude/CLAUDE.md`、`CLAUDE.local.md` |
+| 路徑規則 | `.claude/rules/**/*.md` |
+| 自動記憶 | `~/.claude/projects/<project>/memory/` |
+| 自動記憶索引 | 上述目錄的 `MEMORY.md` |
+| Skills | `~/.claude/skills/<name>/SKILL.md` 或專案的 `.claude/skills/` |
 
-当前官方口径：
+目前的官方口徑:
 
-- CLAUDE.md 全量加载，但建议目标少于约 200 行；越长越消耗注意力并降低遵守度。这是质量预算，不是硬截断线。
-- Claude 自动记忆 `MEMORY.md` 在会话启动时只加载前 200 行或 25KB（先到者）；主题文件按需读取。这个硬限制只属于 Claude 自动记忆，不适用于 Codex 生成记忆。
-- Claude 原生读 CLAUDE.md。已有 AGENTS.md 的项目可用导入或软链同源；方向由项目规则决定，不擅自翻转。
+- CLAUDE.md 會全量載入,但建議目標少於約 200 行;越長越消耗注意力,也越降低遵守度。這是品質預算,不是硬性截斷線。
+- Claude 自動記憶的 `MEMORY.md` 在工作階段啟動時只載入前 200 行或 25KB(先到者為準);主題檔案則按需讀取。這個硬性限制只屬於 Claude 自動記憶,不適用於 Codex 產生的記憶。
+- Claude 原生讀取 CLAUDE.md。已有 AGENTS.md 的專案可以用匯入或符號連結同源;方向由專案規則決定,不要擅自反轉。
 
 ## OpenAI Codex
 
-| 用途 | 常见路径 / 规则 |
+| 用途 | 常見路徑 / 規則 |
 |---|---|
-| Codex home | `$CODEX_HOME`，默认 `~/.codex` |
-| 全局指令 | `$CODEX_HOME/AGENTS.override.md`，不存在时读 `AGENTS.md` |
-| 项目指令 | 从项目根到当前目录逐级找 `AGENTS.override.md`、`AGENTS.md`、配置的 fallback |
-| 全局 Skills | `$CODEX_HOME/skills/<name>/SKILL.md` |
-| 项目 Skills | 项目 `.codex/skills/<name>/`（以当前 Codex 版本和环境为准） |
+| Codex home | `$CODEX_HOME`,預設為 `~/.codex` |
+| 全域指令 | `$CODEX_HOME/AGENTS.override.md`,不存在時讀 `AGENTS.md` |
+| 專案指令 | 從專案根目錄到目前目錄逐層尋找 `AGENTS.override.md`、`AGENTS.md`、設定的 fallback |
+| 全域 Skills | `$CODEX_HOME/skills/<name>/SKILL.md` |
+| 專案 Skills | 專案的 `.codex/skills/<name>/`(以目前 Codex 版本與環境為準) |
 
-当前官方口径：项目指令链合并后默认最多 32KiB，由 `project_doc_max_bytes` 控制；越靠近当前目录的指令越晚加载。检查 override 和 fallback，不能只找根目录 AGENTS.md。
+目前的官方口徑:專案指令鏈合併後預設最多 32KiB,由 `project_doc_max_bytes` 控制;越靠近目前目錄的指令越晚載入。要檢查 override 與 fallback,不能只找根目錄的 AGENTS.md。
 
-某些 Codex 环境还提供 `~/.codex/memories/`、rollout summaries 或 Chronicle 派生索引。这类文件可能由宿主管线生成：
+某些 Codex 環境還提供 `~/.codex/memories/`、rollout summaries 或 Chronicle 衍生索引。這類檔案可能由宿主管線產生:
 
-- 先读当前环境给出的 memory instructions；没有明确授权时只读。
-- 不直接改生成的 `MEMORY.md`、`memory_summary.md`、`raw_memories.md` 或 rollout summary。
-- 用户明确要求更新记忆且环境允许时，只使用该 Codex 环境规定的 correction input，或通过官方 `/memories`、设置和 `memories.*` 配置控制生成与使用，再等待宿主 consolidation；不要自设文件尺寸目标、compact candidate 或项目级生成记忆门禁。
+- 先讀目前環境給出的 memory instructions;沒有明確授權時只做唯讀。
+- 不要直接修改產生的 `MEMORY.md`、`memory_summary.md`、`raw_memories.md` 或 rollout summary。
+- 使用者明確要求更新記憶且環境允許時,只使用該 Codex 環境規定的 correction input,或透過官方的 `/memories`、設定與 `memories.*` 設定項來控制產生與使用,再等待宿主 consolidation;不要自訂檔案大小目標、compact candidate,或專案層級的產生記憶門禁。
 
-发现 `TEAM_GUIDE.md`、`.agents.md` 等文件时，只有它们出现在 Codex fallback 配置中才把它们当指令文件。
+發現 `TEAM_GUIDE.md`、`.agents.md` 等檔案時,只有當它們出現在 Codex 的 fallback 設定裡,才把它們當成指令檔。
 
-## 其他 Agent Skills 平台（Qoder、Kimi Code、iFlow、CodeBuddy、Cursor、Gemini CLI 等）
+## 其他 Agent Skills 平台(Qoder、Kimi Code、iFlow、CodeBuddy、Cursor、Gemini CLI 等)
 
-Agent Skills 是开放标准（2025-12 由 Anthropic 开放），已有约 40 个产品兼容本 skill 的分发格式。Claude Code 和 Codex 之外的平台不逐一维护速查表，用通用探测法：
+Agent Skills 是開放標準(2025 年 12 月由 Anthropic 開放),已有約 40 個產品相容本 skill 的發布格式。Claude Code 與 Codex 以外的平台不逐一維護速查表,改用通用探測法:
 
-1. **规则文件**：在项目根和上级目录找 `AGENTS.md`（跨平台事实标准）、`CLAUDE.md`，以及平台专属形态（如 `.cursor/rules/`、`.cursorrules`、平台设置里的项目指令）。哪份实际被加载，以当前平台文档和诊断入口为准，不猜。
-2. **三分法归类**：把发现的每个知识文件归入三类之一——人工维护的规则、Agent 自动记忆、机器生成的历史/索引。归类不明时按机器生成处理（最保守）。
-3. **记忆边界**：未知平台的记忆机制找不到官方控制面时默认只读；不把任何其他平台的尺寸阈值或写入规则套过来。
-4. **降级用法**：宿主不支持 Agent Skills 时本 skill 仍可用——把 SKILL.md 全文作为规则文件或对话指令交给 Agent，references 内容按需跟进；执行边界不变。
+1. **規則檔**:在專案根目錄與上層目錄找 `AGENTS.md`(跨平台的事實標準)、`CLAUDE.md`,以及平台專屬的形態(例如 `.cursor/rules/`、`.cursorrules`、平台設定裡的專案指令)。哪一份實際被載入,以目前平台的文件與診斷入口為準,不要用猜的。
+2. **三分法歸類**:把發現的每個知識檔案歸入三類之一——人工維護的規則、Agent 自動記憶、機器產生的歷史/索引。歸類不明時按機器產生處理(最保守)。
+3. **記憶邊界**:未知平台的記憶機制找不到官方控制面時,預設當作唯讀;不要把其他平台的大小門檻或寫入規則套用過來。
+4. **降級用法**:宿主不支援 Agent Skills 時,本 skill 仍可使用——把 SKILL.md 全文當成規則檔或對話指令交給 Agent,references 內容再按需跟進;執行邊界不變。
 
-## 共存检查
+## 共存檢查
 
-1. 列出实际存在的平台目录和 skill realpath。
-2. 核对同名 skill 是否软链到同一真身、复制安装、或由更高优先级版本覆盖。
-3. 只改权威真身；复制安装需要明确同步机制，不能假设会自动更新。
-4. 软链在 Windows 或受限环境可能不可用，允许项目采用导入或生成镜像，只要现场规则明确且有一致性门禁。
-5. 验证加载而不是只验证文件存在：使用平台提供的 instruction/skill list、`/memory`、status 或等价诊断入口。
+1. 列出實際存在的平台目錄與 skill 的 realpath。
+2. 核對同名 skill 是否符號連結到同一個真身、被複製安裝,或被更高優先權的版本覆蓋。
+3. 只修改權威真身;複製安裝需要明確的同步機制,不能假設它會自動更新。
+4. 符號連結在 Windows 或受限環境可能無法使用,允許專案採用匯入或產生鏡像,只要現場規則明確且有一致性門禁。
+5. 驗證載入狀態,而不是只驗證檔案存在:使用平台提供的 instruction/skill list、`/memory`、status 或等效的診斷入口。
 
-## 官方复核入口
+## 官方複核入口
 
 - Agent Skills specification: <https://agentskills.io/specification>
-- Agent Skills 兼容产品名录: <https://agentskills.io>（showcase）
+- Agent Skills 相容產品名錄: <https://agentskills.io>(showcase)
 - Claude Code memory and CLAUDE.md: <https://code.claude.com/docs/en/memory>
 - OpenAI Codex AGENTS.md: <https://developers.openai.com/codex/guides/agents-md/>
 - OpenAI Codex Memories: <https://learn.chatgpt.com/docs/customization/memories>
