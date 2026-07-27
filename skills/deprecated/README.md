@@ -1,5 +1,5 @@
 # Deprecated
 
-Skills no longer in use.
+已不再使用的 skills。
 
-_None yet._
+_目前尚無。_

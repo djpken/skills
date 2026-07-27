@@ -1,10 +1,10 @@
-# 错误与重试
+# 錯誤與重試
 
-请求失败时读取本文件。先保护用户问题的原意，再考虑重试；不得靠放宽参数或换数据源伪装成功。
+請求失敗時讀取本文件。先保護使用者問題的原意，再考慮重試；不得靠放寬參數或換資料源偽裝成功。
 
-## v1 应用错误
+## v1 應用錯誤
 
-请求到达 v1 应用后，标准错误使用 `application/problem+json`，至少包含：
+請求到達 v1 應用後，標準錯誤使用 `application/problem+json`，至少包含：
 
 ```json
 {
@@ -17,31 +17,31 @@
 }
 ```
 
-按稳定 `code` 分支，不解析 `detail` 人话：
+按穩定 `code` 分支，不解析 `detail` 人話：
 
-- `invalid_request`：修正明确参数；不要自动改成另一个问题。
-- `invalid_cursor`：书签已失效（cursor 不能跨窗口、端点或查询条件，服务端演进也可能让旧书签作废）。恢复方式是**显式从第一页重新发起同一查询**，并如实说明列表已从头开始；禁止的是静默回退——把新第一页悄悄当成上次的续页拼下去。
-- `snapshot_required`：仅 selected changes 按 [sync.md](sync.md) 重建一次。
-- `rate_limited`：遵守 `Retry-After`，串行重试。
-- `temporarily_unavailable`：有限退避后告诉用户暂不可用。
+- `invalid_request`：修正明確參數；不要自動改成另一個問題。
+- `invalid_cursor`：書籤已失效（cursor 不能跨窗口、端點或查詢條件，伺服器端演進也可能讓舊書籤作廢）。恢復方式是**顯式從第一頁重新發起同一查詢**，並如實說明列表已從頭開始；禁止的是靜默回退——把新第一頁悄悄當成上次的續頁拼下去。
+- `snapshot_required`：僅 selected changes 按 [sync.md](sync.md) 重建一次。
+- `rate_limited`：遵守 `Retry-After`，串行重試。
+- `temporarily_unavailable`：有限退避後告訴使用者暫不可用。
 
-未知 code 按 HTTP status 保守处理，并保留 `requestId` 供反馈。
+未知 code 按 HTTP status 保守處理，並保留 `requestId` 供回饋。
 
-CDN 安全层可能在请求到达应用前返回 566／567 极小 JSON，不保证 Problem 格式或 CORS 头。这不改变 v1 的匿名访问合同，也不要求自定义 User-Agent。保留响应中的 `requestId` 和 `help`，正常退避后最多重试一次；仍失败就停止并反馈。不得循环换 UA、伪装 Mozilla／Chrome，或申请长期 IP 白名单。
+CDN 安全層可能在請求到達應用前回傳 566／567 極小 JSON，不保證 Problem 格式或 CORS 頭。這不改變 v1 的匿名存取合約，也不要求自定義 User-Agent。保留回應中的 `requestId` 和 `help`，正常退避後最多重試一次；仍失敗就停止並回饋。不得循環換 UA、偽裝 Mozilla／Chrome，或申請長期 IP 白名單。
 
-## 重试
+## 重試
 
-- `400／409`：除明确的 selected snapshot 恢复外，不盲目重试。
-- `404`：普通资源不重试；日报 latest／指定日期按 [API 参考](api.md) 只查一次有界索引，不猜日期。
-- `429`：按 `Retry-After` 等待；没有该头时等待 60 秒。不要增加并发。
-- `5xx` 或超时：最多重试 2 次，采用指数退避。
-- 仍失败：说明 AI HOT 暂不可用，并提供 `https://aihot.virxact.com/feedback`；不得用训练记忆冒充实时数据。
-- 浏览器跨域错误：说明浏览器没有读到响应，不把它误报为用户账号或 IP 被封。
+- `400／409`：除明確的 selected snapshot 恢復外，不盲目重試。
+- `404`：普通資源不重試；日報 latest／指定日期按 [API 參考](api.md) 只查一次有界索引，不猜日期。
+- `429`：按 `Retry-After` 等待；沒有該頭時等待 60 秒。不要增加並發。
+- `5xx` 或逾時：最多重試 2 次，採用指數退避。
+- 仍失敗：說明 AI HOT 暫不可用，並提供 `https://aihot.virxact.com/feedback`；不得用訓練記憶冒充實時資料。
+- 瀏覽器跨域錯誤：說明瀏覽器沒有讀到回應，不把它誤報為使用者帳號或 IP 被封。
 
-持久轮询使用条件请求：
+持久輪詢使用條件請求：
 
 ```text
 If-None-Match: <上次同一完整 URL 的 ETag>
 ```
 
-`304` 表示内容未变化。保留已有数据与 cursor，不把它当空响应。
+`304` 表示內容未變化。保留已有資料與 cursor，不把它當空回應。

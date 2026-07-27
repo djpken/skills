@@ -1,42 +1,42 @@
 # Skills
 
-English · [繁體中文](./README.zh.md)
+繁體中文 · [English](./README.en.md)
 
-A collection of agent skills (slash commands and behaviors) for Claude Code and other Agent-Skills-standard harnesses.
+一套供 Claude Code 與其他相容 Agent-Skills 標準 harness 使用的 agent skills(slash commands 與行為)集合。
 
-## Structure
+## 目錄結構
 
-Skills live under `skills/<bucket>/<skill-name>/SKILL.md`. Buckets:
+Skills 放在 `skills/<bucket>/<skill-name>/SKILL.md` 下。Bucket 分類:
 
-- `engineering/` — daily code work
-- `productivity/` — daily non-code workflow tools
-- `misc/` — kept around but rarely used, not promoted
-- `personal/` — tied to one's own setup, not promoted
-- `in-progress/` — drafts not yet ready to ship
-- `deprecated/` — no longer used
+- `engineering/` — 日常程式碼工作
+- `productivity/` — 日常非程式碼工作流程工具
+- `misc/` — 保留但很少用,不列入推廣
+- `personal/` — 綁定個人環境設定,不列入推廣
+- `in-progress/` — 草稿,尚未準備好上線
+- `deprecated/` — 已不再使用
 
-`engineering/` and `productivity/` are the **promoted** buckets — every skill in them is registered in this README and in `.claude-plugin/plugin.json`. See `CLAUDE.md` for the full set of conventions.
+`engineering/` 與 `productivity/` 是**推廣中**的 bucket——裡面每個 skill 都會登錄在這份 README 與 `.claude-plugin/plugin.json` 裡。完整慣例請見 `CLAUDE.md`。
 
-## Local dev
+## 本機開發
 
 ```bash
 scripts/link-skills.sh
 ```
 
-Symlinks every skill in `skills/` into `~/.claude/skills` and `~/.agents/skills` for local testing. Re-run after adding, removing, or renaming a skill.
+把 `skills/` 底下每個 skill 都 symlink 到 `~/.claude/skills` 與 `~/.agents/skills`,方便本機測試。新增、刪除或重新命名 skill 後要重新執行。
 
-## Reference
+## 參考
 
-Skills split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them; their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+Skills 以一個軸線區分:由誰呼叫。**User-invoked(使用者呼叫)** 只有輸入時才會觸發,負責編排流程。**Model-invoked(模型呼叫)** 可由你呼叫,也可在情境符合時由 agent 自動觸發。User-invoked skill 可以呼叫 model-invoked skill,但不能呼叫另一個 user-invoked skill。
 
 ## User-invoked skills
 
-- [`/git-fork-remotes`](./skills/engineering/git-fork-remotes/SKILL.md) — Configure fork/upstream remotes and branch tracking.
-- [`/translating-skill-docs`](./skills/productivity/translating-skill-docs/SKILL.md) — Add translated `SKILL.<locale>.md` siblings without changing runtime behavior.
-- [`/writing-router-skill`](./skills/engineering/writing-router-skill/SKILL.md) — Ask which skill in this repo fits your situation. A router over the whole skill set.
+- [`/git-fork-remotes`](./skills/engineering/git-fork-remotes/SKILL.md) — Fork 一個 repo 之後,設定好 fork/upstream remote,並修正 branch tracking。
+- [`/translating-skill-docs`](./skills/productivity/translating-skill-docs/SKILL.md) — 幫每個 skill 加上翻譯後的 `SKILL.<locale>.md` 兄弟檔,不改變 runtime 行為。
+- [`/writing-router-skill`](./skills/engineering/writing-router-skill/SKILL.md) — 詢問這個 repo 裡哪個 skill 適合你目前的情況,整個 skill 集合的路由器。
 
 ## Model-invoked skills
 
-- [`/hv-analysis`](./skills/productivity/hv-analysis/SKILL.md) — Run the Horizontal-Vertical Analysis method — a deep-research framework tracing a subject's full history against a same-period competitive comparison — and produce a polished PDF report.
-- [`/storage-analyzer`](./skills/productivity/storage-analyzer/SKILL.md) — Read-only macOS/Windows storage analyzer that scans disk usage, tiers cleanup candidates by risk, and generates an interactive HTML report with one-click cleanup.
-- [`/neat-freak`](./skills/engineering/neat-freak/SKILL.md) — Knowledge and governance closeout: reconcile project docs, rule files, authorized agent memory, and workspace residue with what the code and runtime actually do.
+- [`/hv-analysis`](./skills/productivity/hv-analysis/SKILL.md) — 執行橫縱分析法——一套深度研究框架,追蹤主題完整的歷史脈絡,並與同期競品做系統性比較——最後產出排版精美的 PDF 報告。
+- [`/storage-analyzer`](./skills/productivity/storage-analyzer/SKILL.md) — 唯讀的 macOS/Windows 儲存空間分析工具,掃描磁碟用量、依風險分級標出可清理項目,並產出可一鍵清理的互動式 HTML 報告。
+- [`/neat-freak`](./skills/engineering/neat-freak/SKILL.md) — 知識與治理收尾:讓專案文件、rule 檔案、經授權的 agent memory、workspace 殘留物,對齊程式碼與 runtime 實際的現況。

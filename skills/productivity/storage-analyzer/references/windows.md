@@ -1,33 +1,33 @@
-# Windows 数据布局与分级参考
+# Windows 資料佈局與分級參考
 
-分析 Windows 扫描结果时读这份。讲"东西存在哪、怎么辨认、归哪一级"。
-注意：Windows 代码路径在 macOS 上无法验证，分析时对路径存在性保持谨慎。
+分析 Windows 掃描結果時讀這份。講"東西存在哪、怎麼辨認、歸哪一級"。
+注意：Windows 程式碼路徑在 macOS 上無法驗證，分析時對路徑存在性保持謹慎。
 
-## 多盘符
+## 多磁碟機代號
 
-Windows 通常多个盘（C:、D:…）。磁盘总览会列出所有盘，但**分析和清理聚焦系统盘 C:**——缓存、AppData、临时文件几乎都在 C:。其他盘（D: 等）一般是用户自存的资料/游戏，归 🟡 让用户自己判断，不要自动给删除按钮。
+Windows 通常多個盤（C:、D:…）。磁碟總覽會列出所有盤，但**分析和清理聚焦系統盤 C:**——快取、AppData、臨時檔案幾乎都在 C:。其他盤（D: 等）一般是使用者自存的資料/遊戲，歸 🟡 讓使用者自己判斷，不要自動給刪除按鈕。
 
-## 关键目录
+## 關鍵目錄
 
-| 目录（环境变量） | 装什么 | 典型分级 |
+| 目錄（環境變數） | 裝什麼 | 典型分級 |
 |---|---|---|
-| `%LOCALAPPDATA%`（`C:\Users\<u>\AppData\Local`） | 浏览器缓存、应用数据、Temp，最大头 | 缓存 🟢 / 应用数据 🟡 |
-| `%LOCALAPPDATA%\Temp`、`%TEMP%` | 临时文件 | 🟢 |
-| `%APPDATA%`（Roaming） | 应用配置/数据 | 🟡 |
-| 浏览器缓存 `%LOCALAPPDATA%\Google\Chrome\User Data\*\Cache`、Edge 同构 | 浏览器缓存 | 🟢 |
-| 浏览器 `User Data\<Profile>`（非 Cache 部分） | 书签/登录态 | 🟡 |
-| `%USERPROFILE%\.cache`、`.npm`、`.gradle`、`.m2`、`.nuget\packages`、`%LOCALAPPDATA%\pip\Cache`、`Yarn` | 开发缓存 | 🟢 |
-| `C:\Program Files`、`Program Files (x86)` | 应用本体 | 🔴 仅重复/想卸时上灯，否则归蓝色 |
-| `%USERPROFILE%\Downloads` 的安装包 | exe/msi 残留 | 🟢 |
-| `C:\$Recycle.Bin` | 回收站 | 🟡 提示用户清空 |
+| `%LOCALAPPDATA%`（`C:\Users\<u>\AppData\Local`） | 瀏覽器快取、應用資料、Temp，最大頭 | 快取 🟢 / 應用資料 🟡 |
+| `%LOCALAPPDATA%\Temp`、`%TEMP%` | 臨時檔案 | 🟢 |
+| `%APPDATA%`（Roaming） | 應用配置/資料 | 🟡 |
+| 瀏覽器快取 `%LOCALAPPDATA%\Google\Chrome\User Data\*\Cache`、Edge 同構 | 瀏覽器快取 | 🟢 |
+| 瀏覽器 `User Data\<Profile>`（非 Cache 部分） | 書籤/登入態 | 🟡 |
+| `%USERPROFILE%\.cache`、`.npm`、`.gradle`、`.m2`、`.nuget\packages`、`%LOCALAPPDATA%\pip\Cache`、`Yarn` | 開發快取 | 🟢 |
+| `C:\Program Files`、`Program Files (x86)` | 應用本體 | 🔴 僅重複/想卸時上燈，否則歸藍色 |
+| `%USERPROFILE%\Downloads` 的安裝包 | exe/msi 殘留 | 🟢 |
+| `C:\$Recycle.Bin` | 資源回收筒 | 🟡 提示使用者清空 |
 
-## 系统占用（不上灯，归蓝色"系统及其他"，间接释放写 long_term）
+## 系統佔用（不上燈，歸藍色"系統及其他"，間接釋放寫 long_term）
 
-- `C:\Windows\WinSxS`：组件存储，**绝不能手删**，用 `DISM /Online /Cleanup-Image /StartComponentCleanup`
-- `C:\Windows\SoftwareDistribution\Download`：Windows Update 缓存，用磁盘清理处理
-- `hiberfil.sys`（休眠）、`pagefile.sys`（虚拟内存）：系统管理，别手动删
-- 间接释放：设置 > 系统 > 存储 > 存储感知；`cleanmgr`（磁盘清理）；扩展磁盘清理选 Windows 更新清理
+- `C:\Windows\WinSxS`：元件儲存，**絕不能手刪**，用 `DISM /Online /Cleanup-Image /StartComponentCleanup`
+- `C:\Windows\SoftwareDistribution\Download`：Windows Update 快取，用磁碟清理處理
+- `hiberfil.sys`（休眠）、`pagefile.sys`（虛擬記憶體）：系統管理，別手動刪
+- 間接釋放：設定 > 系統 > 儲存 > 儲存感知；`cleanmgr`（磁碟清理）；擴充套件磁碟清理選 Windows 更新清理
 
-## 删除机制
+## 刪除機制
 
-`server.py` 在 Windows 用 ctypes 调 `SHFileOperationW`(FOF_ALLOWUNDO) 送进回收站；纯标准库。🟢 项的 `trash_paths` 应在用户配置文件（`%USERPROFILE%`）目录内，便于白名单与 HOME 越界校验通过。
+`server.py` 在 Windows 用 ctypes 調 `SHFileOperationW`(FOF_ALLOWUNDO) 送進資源回收筒；純標準庫。🟢 項的 `trash_paths` 應在使用者配置檔案（`%USERPROFILE%`）目錄內，便於白名單與 HOME 越界校驗透過。
