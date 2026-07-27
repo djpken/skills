@@ -33,6 +33,7 @@ Skills split on one axis — who can invoke them. **User-invoked** skills are re
 
 - [`/git-fork-remotes`](./skills/engineering/git-fork-remotes/SKILL.md) — Configure fork/upstream remotes and branch tracking.
 - [`/translating-skill-docs`](./skills/productivity/translating-skill-docs/SKILL.md) — Add translated `SKILL.<locale>.md` siblings without changing runtime behavior.
+- [`/writing-router-skill`](./skills/engineering/writing-router-skill/SKILL.md) — Ask which skill in this repo fits your situation. A router over the whole skill set.
 
 ## Model-invoked skills
 
