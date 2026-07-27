@@ -2,6 +2,9 @@
   "name": "skills",
   "skills": [
     "./skills/engineering/git-fork-remotes",
-    "./skills/productivity/translating-skill-docs"
+    "./skills/engineering/neat-freak",
+    "./skills/productivity/translating-skill-docs",
+    "./skills/productivity/hv-analysis",
+    "./skills/productivity/storage-analyzer"
   ]
 }

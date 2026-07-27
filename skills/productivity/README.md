@@ -12,4 +12,5 @@ Reachable only when you type them (`disable-model-invocation: true`).
 
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
-_None yet._
+- **[hv-analysis](./hv-analysis/SKILL.md)** — Run the Horizontal-Vertical Analysis method — a deep-research framework tracing a subject's full history against a same-period competitive comparison — and produce a polished PDF report.
+- **[storage-analyzer](./storage-analyzer/SKILL.md)** — Read-only macOS/Windows storage analyzer that scans disk usage, tiers cleanup candidates by risk, and generates an interactive HTML report with one-click cleanup.
