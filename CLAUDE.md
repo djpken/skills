@@ -25,7 +25,7 @@ Skills live under `skills/<bucket>/<skill-name>/SKILL.md`. The buckets are:
 
 `engineering/` and `productivity/` are the **promoted** buckets. Every promoted skill must be referenced in two registries kept in sync by hand: the top-level `README.md` and `.claude-plugin/plugin.json`. Skills in the non-promoted buckets must appear in **neither** registry.
 
-Separately, every bucket (promoted or not) has its own `skills/<bucket>/README.md` listing every skill in that bucket with a one-line description, name linked to its `SKILL.md`. The promoted buckets' READMEs and the top-level README additionally group entries into **User-invoked** and **Model-invoked**; non-promoted bucket READMEs use a flat list.
+Separately, every bucket (promoted or not) has its own `skills/<bucket>/README.md` listing every skill in that bucket with a one-line description, name linked to its `SKILL.md`. When a bucket (or the top-level README) mixes both invocation modes, split its entries into **User-invoked** and **Model-invoked** sections; when every skill in scope shares one mode, use a flat list instead.
 
 **Invocation mode** (see `.agents/invocation.md`): every `SKILL.md` is either user-invoked (`disable-model-invocation: true` in frontmatter, human-facing description, reachable only by typing its name) or model-invoked (frontmatter omits that flag, model-facing description with rich trigger phrasing so auto-invocation fires). A user-invoked skill may invoke a model-invoked skill in its own prose, but never another user-invoked skill — user-invoked skills have no description, so nothing but the human can reach them.
 

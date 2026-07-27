@@ -16,7 +16,7 @@ hv-analysis runs the Horizontal-Vertical Analysis method: a diachronic axis that
 
 ## When to reach for it
 
-Type `/hv-analysis`, or the agent reaches for it automatically when someone asks for a systematic deep dive on a product, company, concept, or person — "研究一下 X", "深度研究", "竞品分析", or a bare product/company name with "帮我研究一下". Reach for this when the ask needs a structured, sourced deep-research report; not for a one-line definition ("XX 是什么"), and not for turning that research into a WeChat article — for that, use the (unpublished, personal-bucket) `khazix-writer` skill instead.
+You invoke this by typing `/hv-analysis` — the agent won't reach for it on its own. Reach for it when the ask needs a systematic deep dive on a product, company, concept, or person — a structured, sourced deep-research report; not for a one-line definition ("XX 是什么"), and not for turning that research into a WeChat article — for that, use the (unpublished, personal-bucket) `khazix-writer` skill instead.
 
 ## Prerequisites
 

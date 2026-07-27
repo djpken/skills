@@ -16,7 +16,7 @@ storage-analyzer runs a read-only disk-usage scan (macOS or Windows, auto-detect
 
 ## When to reach for it
 
-Type `/storage-analyzer`, or the agent reaches for it automatically when someone says their disk or storage is full, asks what's eating space, or wants cleanup suggestions. Reach for this for storage/disk-space questions; for RAM or process-memory questions ("哪个进程吃内存", "内存占用高") this doesn't apply — that's Activity Monitor / Task Manager territory, a different resource entirely.
+You invoke this by typing `/storage-analyzer` — the agent won't reach for it on its own. Reach for it for storage/disk-space questions — disk or storage full, what's eating space, cleanup suggestions; for RAM or process-memory questions ("哪个进程吃内存", "内存占用高") this doesn't apply — that's Activity Monitor / Task Manager territory, a different resource entirely.
 
 ## Prerequisites
 

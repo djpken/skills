@@ -16,7 +16,7 @@ neat-freak is a knowledge-and-governance closeout: it reconciles project docs, r
 
 ## When to reach for it
 
-Type `/neat-freak` (or say "洁癖" / "/neat"), or the agent reaches for it automatically at a natural closeout point — syncing docs, rules, and memory after a feature lands, a stale or conflicting CLAUDE.md, or handing a project to a fresh session or a teammate. Reach for this at knowledge-closeout moments; not for plain coding, refactoring, or debugging work, not for tidying non-project prose (JSON, a weekly report, changelog copy), and not for a bare "整理" with no project-knowledge context behind it.
+You invoke this by typing `/neat-freak` — the agent won't reach for it on its own. Reach for it at a natural closeout point: syncing docs, rules, and memory after a feature lands, a stale or conflicting CLAUDE.md, or handing a project to a fresh session or a teammate. Not for plain coding, refactoring, or debugging work, not for tidying non-project prose (JSON, a weekly report, changelog copy), and not for a bare "整理" with no project-knowledge context behind it.
 
 ## Prerequisites
 

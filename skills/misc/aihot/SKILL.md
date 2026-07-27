@@ -1,6 +1,7 @@
 ---
 name: aihot
-description: 查詢 AI HOT 的中文 AI 資訊、精選、當前熱點和日報。使用者詢問今天或最近的 AI 新聞、AI 圈動態、大模型或產品發布、OpenAI／Anthropic／Google 最新消息、AI 論文、AI 日報、AI HOT 精選、當前最熱事件，或需要同步當前全部精選時使用。必須通過 aihot.virxact.com 的匿名唯讀 API 獲取當前資料，不憑訓練記憶回答新聞；不需要 API Key 或 MCP server。
+description: 查詢 AI HOT 的中文 AI 資訊、精選、當前熱點和日報，透過 aihot.virxact.com 的匿名唯讀 API 獲取當前資料，不憑訓練記憶回答新聞。
+disable-model-invocation: true
 license: MIT. See LICENSE
 metadata:
   author: Virxact

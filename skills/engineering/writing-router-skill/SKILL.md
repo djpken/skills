@@ -11,13 +11,13 @@ disable-model-invocation: true
 ## Engineering — 日常程式碼工作
 
 - **`/git-fork-remotes`** — fork 一個 repo 之後，設定好 `origin`/`upstream`，並修正每個 local branch 的 tracking。User-invoked，要用就打它的名字。
-- **`neat-freak`** — 收尾知識與治理債務：讓 `CLAUDE.md`/`AGENTS.md`、authorized agent memory、workspace 殘留物對齊程式碼與 runtime 的現況，下一個 session 或下一個人才能從同一個答案開始。Model-invoked，agent 偵測到知識落後的訊號會自己接手，也能直接提「neat-freak」、「洁癖」（觸發詞照 `SKILL.md` 原文，簡體）或打 `/neat` 觸發。
+- **`/neat-freak`** — 收尾知識與治理債務：讓 `CLAUDE.md`/`AGENTS.md`、authorized agent memory、workspace 殘留物對齊程式碼與 runtime 的現況，下一個 session 或下一個人才能從同一個答案開始。User-invoked，要用就打它的名字。
 
 ## Productivity — 日常非程式碼工作流程
 
 - **`/translating-skill-docs`** — 幫一個 repo 裡每個 skill 加上 `SKILL.<locale>.md` 翻譯版本，不動 runtime 行為。User-invoked。
-- **`hv-analysis`** — 橫縱分析法：系統性研究一個產品、公司、概念、技術或人物。縱軸追歷史脈絡、橫軸比同期競品，交叉兩軸產出洞察，最後生成排版精美的 PDF 研究報告。Model-invoked，說「研究一下」、「深度研究」、「竞品分析」（觸發詞照 `SKILL.md` 原文，簡體）之類的話會觸發，也能直接打 `/hv-analysis`。
-- **`storage-analyzer`** — 唯讀掃描 macOS/Windows 磁碟空間，把占用大戶按風險分成可自動清理／需人工判斷／謹慎清理三級，生成可一鍵清理的互動式 HTML 報告。Model-invoked，說「存储分析」、「磁盘满了」、「清理空间」（觸發詞照 `SKILL.md` 原文，簡體）會觸發。
+- **`/hv-analysis`** — 橫縱分析法：系統性研究一個產品、公司、概念、技術或人物。縱軸追歷史脈絡、橫軸比同期競品，交叉兩軸產出洞察，最後生成排版精美的 PDF 研究報告。User-invoked，要用就打它的名字。
+- **`/storage-analyzer`** — 唯讀掃描 macOS/Windows 磁碟空間，把占用大戶按風險分成可自動清理／需人工判斷／謹慎清理三級，生成可一鍵清理的互動式 HTML 報告。User-invoked，要用就打它的名字。
 
 ## 保留但不推廣
 

@@ -7,7 +7,7 @@ Every `SKILL.md` in this repo is a skill. The one axis that splits them is **inv
 
 Because a user-invoked skill has no description, nothing but the human can reach it — no other skill can fire it. So a user-invoked skill may invoke model-invoked skills, but it can never reach another user-invoked skill.
 
-Bucket `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**.
+Bucket `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked** only when a bucket (or the top level) mixes both modes; when every skill in scope shares one mode, use a flat list instead.
 
 ## Dependencies between them
 

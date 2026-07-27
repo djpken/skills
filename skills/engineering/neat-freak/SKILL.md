@@ -1,16 +1,7 @@
 ---
 name: neat-freak
-description: >-
-  知識與治理收尾:讓專案文件、規則檔(CLAUDE.md/AGENTS.md)、獲授權維護的
-  Agent 記憶,以及工作區殘留物,與程式碼和執行狀態實際呈現的樣子保持一致,
-  讓下一次工作階段或接手的人都能從單一現役答案開始。當使用者提到
-  「neat-freak」「潔癖」或「/neat」時觸發——即使沒有提到這個名字,
-  只要出現明確的知識收尾意圖也要觸發:開發後同步或整理專案文件/規則/記憶
-  (「把文件和記憶整理一下」、「收尾時把文件同步掉」、「docs 和程式碼對不上了」)、
-  CLAUDE.md/記憶內容過期或互相矛盾、要乾淨地交接給隊友或全新工作階段、
-  或要稽核工作區規則是否真的被遵守。純粹的寫程式/重構/除錯任務、整理資料或
-  文字內容(JSON、週報、changelog 公告),或單純一句「整理」而沒有專案
-  知識脈絡時,不要觸發。
+description: 知識與治理收尾:讓專案文件、規則檔(CLAUDE.md/AGENTS.md)、獲授權維護的 Agent 記憶,以及工作區殘留物,與程式碼和執行狀態實際呈現的樣子保持一致,讓下一次工作階段或接手的人都能從單一現役答案開始。
+disable-model-invocation: true
 compatibility: Requires filesystem read access. Writes and destructive actions follow the active agent, workspace, and user authorization rules. Git and rg improve verification; scripts/audit-inventory.sh needs Bash — without it, do the equivalent checks manually. Works on any Agent Skills platform.
 metadata:
   version: "3.0.0"
