@@ -36,4 +36,6 @@ Skills split on one axis — who can invoke them. **User-invoked** skills are re
 
 ## Model-invoked skills
 
-_None yet._
+- [`/hv-analysis`](./skills/productivity/hv-analysis/SKILL.md) — Run the Horizontal-Vertical Analysis method — a deep-research framework tracing a subject's full history against a same-period competitive comparison — and produce a polished PDF report.
+- [`/storage-analyzer`](./skills/productivity/storage-analyzer/SKILL.md) — Read-only macOS/Windows storage analyzer that scans disk usage, tiers cleanup candidates by risk, and generates an interactive HTML report with one-click cleanup.
+- [`/neat-freak`](./skills/engineering/neat-freak/SKILL.md) — Knowledge and governance closeout: reconcile project docs, rule files, authorized agent memory, and workspace residue with what the code and runtime actually do.

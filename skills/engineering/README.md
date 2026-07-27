@@ -12,4 +12,4 @@ Reachable only when you type them (`disable-model-invocation: true`).
 
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
-_None yet._
+- **[neat-freak](./neat-freak/SKILL.md)** — Knowledge and governance closeout: reconcile project docs, rule files, authorized agent memory, and workspace residue with what the code and runtime actually do.
